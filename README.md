@@ -1,16 +1,16 @@
 # CovaNet
 
-本仓库提供 CovaNet 多光谱图像融合方法的 PyTorch 实现，包括模型代码、训练与测试脚本、预训练权重以及 MATLAB 评测工具。
+This repository provides the PyTorch implementation of CovaNet for pansharpening, including the model implementation, training and testing scripts, pretrained weights, and MATLAB evaluation tools.
 
-## 1. 方法简介（Overview）
+## 1. Overview
 
-CovaNet 是一种基于共享-特异信息建模与协方差解耦的深度展开网络，用于全色图像与多光谱图像融合（Pansharpening）。该方法通过显式建模共享与特异信息，结合非对称局部协方差解耦（ALCD）和跨阶段梯度动量（CSGM），实现跨模态互补信息的有效利用，提升空间细节重建质量与光谱保真度。
+CovaNet is a deep unfolding network based on shared-specific information modeling and covariance decoupling for pansharpening. By explicitly modeling shared and specific information and incorporating Asymmetric Local Covariance Decoupling (ALCD) and Cross-Stage Gradient Momentum (CSGM), CovaNet effectively exploits complementary cross-modal information to improve spatial detail reconstruction and spectral fidelity.
 
 ![CovaNet Architecture](assets/CovaNet_architecture.png)
 
-## 2. 环境与数据准备（Preparation）
+## 2. Preparation
 
-**环境依赖**
+**Dependencies**
 
 - Python
 - PyTorch
@@ -18,17 +18,17 @@ CovaNet 是一种基于共享-特异信息建模与协方差解耦的深度展�
 - SciPy
 - h5py
 - PyYAML
-- MATLAB（用于评测）
+- MATLAB (for evaluation)
 
-请根据本地 CUDA 环境安装对应版本的 PyTorch，并安装其他依赖：
+Install the appropriate version of PyTorch according to your CUDA environment, and install the remaining dependencies:
 
 ```bash
 pip install numpy scipy h5py pyyaml
 ```
 
-**数据准备**
+**Data Preparation**
 
-本项目使用 WorldView-3（WV3）、QuickBird（QB）和 GaoFen-2（GF2）三个遥感数据集。建议将数据集放置在与本仓库同级的 `datasets/` 目录下：
+Three remote sensing datasets are used in this project: WorldView-3 (WV3), QuickBird (QB), and GaoFen-2 (GF2). We recommend placing the datasets in a `datasets/` directory alongside this repository, organized as follows:
 
 ```text
 datasets/
@@ -46,53 +46,52 @@ datasets/
     └── GT_GF2_batch.mat
 ```
 
-H5 数据文件应包含 `pan`、`ms`、`lms` 和 `gt` 四个字段。可根据实际数据存放位置修改相应路径。
+The H5 data files should contain four fields: `pan`, `ms`, `lms`, and `gt`. Modify the corresponding paths according to your dataset location.
 
-## 3. 使用方法（Usage）
+## 3. Usage
 
-本仓库中的训练、测试和评测脚本均以 WV3 数据集为配置示例。使用其他数据集时，请根据实际需求及代码注释修改相应路径和参数设置。
+The training, testing, and evaluation scripts are configured for the WV3 dataset by default. For other datasets, modify the corresponding paths and configurations according to the code comments.
 
-**训练（Training）**
+**Training**
 
-训练配置文件位于 `configs/` 目录下。训练前，请根据所使用的数据集修改相应配置及数据路径。
+The training configuration files are located in `configs/`. Before training, modify the corresponding configurations and data paths for the selected dataset.
 
-在项目根目录下运行：
+Run the following command from the repository root:
 
 ```bash
 python train_and_test.py
 ```
 
-**测试（Testing）**
+**Testing**
 
-三个数据集的预训练权重均位于 `checkpoints/` 目录下。测试前，请根据所使用的数据集及代码注释修改相应的模型配置、数据路径、权重路径及结果保存路径。
+Pretrained weights for all three datasets are provided in `checkpoints/`. Before testing, modify the model configuration, data path, checkpoint path, and output path according to the selected dataset and code comments.
 
-在项目根目录下运行：
+Run the following command from the repository root:
 
 ```bash
 python test_only.py
 ```
 
-生成的 MAT 格式融合结果将保存至 `results/` 下的对应目录。
+The fused images are saved as MAT files in the corresponding subdirectories of `results/`.
 
-**评测（Evaluation）**
+**Evaluation**
 
-在 MATLAB 中进入 `evaluation/` 目录，修改相应的数据集配置及路径后，运行 `Copy_of_Demo_Reduced_Resolution.m`，计算 PSNR、Q2n、SAM 和 ERGAS 指标。
+In MATLAB, navigate to the `evaluation/` directory, modify the corresponding dataset configuration and paths, and run `Copy_of_Demo_Reduced_Resolution.m` to calculate PSNR, Q2n, SAM, and ERGAS.
 
-详细说明请参阅 [Evaluation README](evaluation/README.md)。
+For more details, please refer to the [Evaluation README](evaluation/README.md).
 
-## 4. 实验结果（Results）
+## 4. Results
 
-**预训练模型测试结果**
+**Pretrained Model Results**
 
-| 数据集 | PSNR ↑ | Q2n ↑ | SAM ↓ | ERGAS ↓ |
+| Dataset | PSNR ↑ | Q2n ↑ | SAM ↓ | ERGAS ↓ |
 |---|---:|---:|---:|---:|
 | WV3 | 39.313 | 0.921 | 2.843 | 2.096 |
 | QB | 38.762 | 0.939 | 4.340 | 3.512 |
 | GF2 | 44.098 | 0.985 | 0.657 | 0.567 |
 
+## 5. Acknowledgements and License
 
-## 5. 致谢与许可证（Acknowledgements and License）
+The MATLAB evaluation tools in this repository are based on [DLPan-Toolbox](https://github.com/liangjiandeng/DLPan-Toolbox). We thank the authors for making their code and evaluation tools publicly available.
 
-本项目的 MATLAB 评测工具基于 [DLPan-Toolbox](https://github.com/liangjiandeng/DLPan-Toolbox)。感谢相关作者提供的开源代码和评测工具。
-
-本项目的许可证请参阅根目录下的 [LICENSE](LICENSE) 文件。第三方评测工具的许可证请参阅 [evaluation/LICENSE](evaluation/LICENSE)。
+For the license of this project, please refer to the [LICENSE](LICENSE) file in the repository root. The license of the third-party evaluation tools is available in [evaluation/LICENSE](evaluation/LICENSE).
