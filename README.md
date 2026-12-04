@@ -54,7 +54,7 @@ H5 数据文件应包含 `pan`、`ms`、`lms` 和 `gt` 四个字段。用户可�
 
 **训练（Training）**
 
-训练超参数配置文件位于 `configs/` 目录下。用户可根据实验需求调整配置文件中的训练超参数、`models/CovaNet.py` 中的模型参数，以及 `train_and_test.py` 中的学习率衰减策略、梯度裁剪设置和相关路径。
+训练配置文件位于 `configs/` 目录下。训练前，请根据所使用的数据集修改相应配置及数据路径。
 
 在项目根目录下运行：
 
@@ -64,25 +64,15 @@ python train_and_test.py
 
 **测试（Testing）**
 
-三个数据集的预训练权重均位于 `checkpoints/` 目录下。修改 `test_only.py` 中对应的数据集、权重及结果保存路径后，在项目根目录下运行：
+三个数据集的预训练权重均位于 `checkpoints/` 目录下。测试前，请根据所使用的数据集及代码注释修改相应的模型配置、数据路径、权重路径及结果保存路径。
+
+在项目根目录下运行：
 
 ```bash
 python test_only.py
 ```
 
 生成的 MAT 格式融合结果将保存至 `results/` 下的对应目录。
-
-本仓库提供的预训练模型采用以下参数配置：
-
-| 数据集 | 步长类型 | 固定步长 η | α 初始化值 | β 初始化值 |
-|---|---|---:|---:|---:|
-| WV3 | 固定步长 | 1.18 | 0.5 | 0.5 |
-| QB | 固定步长 | 1.25 | 0.5 | 0.5 |
-| GF2 | 可学习步长 | — | 0.5 | 1.0 |
-
-上述配置对应本仓库提供的预训练模型，并非模型训练的固定限制，用户可根据实际实验需求进行调整。其中，α 和 β 为 Softplus 转换前的参数初始化值。
-
-为复现预训练模型的结果，请在 `models/CovaNet.py` 中启用对应的步长类型，并设置相应的固定步长（如适用），具体修改位置已在代码中标注。可学习参数将从预训练权重中自动恢复，无需手动设置其初始化值。
 
 **评测（Evaluation）**
 
@@ -100,23 +90,6 @@ python test_only.py
 | QB | 38.762 | 0.939 | 4.340 | 3.512 |
 | GF2 | 44.098 | 0.985 | 0.657 | 0.567 |
 
-**可视化结果（Visual Results）**
-
-WV3：
-
-![WV3 Visual Results](assets/wv3.png)
-
-QB：
-
-![QB Visual Results](assets/qb.png)
-
-GF2：
-
-![GF2 Visual Results](assets/gf2.png)
-
-**步长敏感性分析（Step-size Sensitivity Analysis）**
-
-![Step-size Sensitivity Analysis](assets/eta_psnr_sam_three_panels.png)
 
 ## 5. 致谢与许可证（Acknowledgements and License）
 
