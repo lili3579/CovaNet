@@ -6,9 +6,7 @@
 
 CovaNet 是一种基于共享-特异信息建模与协方差解耦的深度展开网络，用于全色图像与多光谱图像融合（Pansharpening）。该方法通过显式建模共享与特异信息，结合非对称局部协方差解耦（ALCD）和跨阶段梯度动量（CSGM），实现跨模态互补信息的有效利用，提升空间细节重建质量与光谱保真度。
 
-![Architecture](assets/CovaNet_architecture.png)
-
-[高清网络结构图（PDF）](assets/CovaNet_architecture.pdf)
+![CovaNet Architecture](assets/CovaNet_architecture.png)
 
 ## 2. 环境与数据准备（Preparation）
 
